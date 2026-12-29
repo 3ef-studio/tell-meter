@@ -34,5 +34,23 @@ def evaluate(seasons: list[int] = [2025, 2026]):
                        f"calibration error {m['calibration_error']:.1%}{gain}")
 
 
+@app.command()
+def load(first: int = 2022, last: int = 2026, allow_remote: bool = False):
+    """Milestone 2: score finished games, find the tells and write everything to DATABASE_URL.
+
+    All shown seasons are loaded together, because the 0-100 score compares each game with every other.
+    """
+    import os
+
+    from .load import check_target, load as run
+
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        raise SystemExit("Set DATABASE_URL first.")
+    check_target(url, allow_remote)
+    raw = load_raw(range(FIRST_SEASON, last + 1), DATA)
+    typer.echo(run(raw, build_calls(raw), range(first, last + 1), url))
+
+
 if __name__ == "__main__":
     app()

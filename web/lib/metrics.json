@@ -1,0 +1,14 @@
+[
+  {
+    "season": 2025,
+    "plays": 35928,
+    "model": 0.752,
+    "baseline": 0.653
+  },
+  {
+    "season": 2026,
+    "plays": 30634,
+    "model": 0.7597,
+    "baseline": 0.6494
+  }
+]

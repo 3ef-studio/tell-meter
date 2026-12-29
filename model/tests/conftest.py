@@ -9,7 +9,7 @@ DEFAULTS = dict(
     ydstogo=10.0, yardline_100=75.0, goal_to_go=0, half_seconds_remaining=1800.0, game_seconds_remaining=3600.0,
     score_differential=0.0, posteam_timeouts_remaining=3.0, defteam_timeouts_remaining=3.0, shotgun=0.0,
     no_huddle=0.0, qb_kneel=0.0, qb_spike=0.0, rush=0.0, two_point_attempt=0.0, aborted_play=0.0, special=0.0,
-    spread_line=3.0, total_line=44.0, roof="outdoors", fixed_drive=1, epa=0.1, yards_gained=4.0, desc="play",
+    spread_line=3.0, total_line=44.0, roof="outdoors", fixed_drive=1, fixed_drive_result="Punt", epa=0.1, yards_gained=4.0, desc="play",
 )
 
 

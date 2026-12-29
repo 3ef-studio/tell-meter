@@ -14,7 +14,7 @@ RAW_COLUMNS = """
 game_id season week season_type game_date home_team away_team home_score away_score posteam defteam play_id qtr
 time down ydstogo yardline_100 goal_to_go half_seconds_remaining game_seconds_remaining score_differential
 posteam_timeouts_remaining defteam_timeouts_remaining shotgun no_huddle qb_kneel qb_spike pass rush two_point_attempt
-aborted_play special spread_line total_line roof fixed_drive epa yards_gained desc
+aborted_play special spread_line total_line roof fixed_drive fixed_drive_result epa yards_gained desc
 """.split()
 
 # Feature groups, so each can be switched off to see what it is worth.

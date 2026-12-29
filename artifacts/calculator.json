@@ -1,0 +1,160 @@
+[
+  {
+    "season": 2025,
+    "calls": 35928,
+    "baseline": {
+      "log_loss": 0.5872,
+      "brier": 0.2033,
+      "accuracy": 0.653,
+      "calibration_error": 0.0192
+    },
+    "league_only": {
+      "log_loss": 0.5011,
+      "brier": 0.168,
+      "accuracy": 0.7452,
+      "calibration_error": 0.0107
+    },
+    "with_team": {
+      "log_loss": 0.4963,
+      "brier": 0.1661,
+      "accuracy": 0.7488,
+      "calibration_error": 0.0062
+    },
+    "before_formation": {
+      "log_loss": 0.5249,
+      "brier": 0.1785,
+      "accuracy": 0.714,
+      "calibration_error": 0.0081
+    },
+    "team_gain": [
+      0.0096,
+      0.007,
+      0.0123
+    ],
+    "bands": {
+      "before_formation": [
+        {
+          "low": 0.5,
+          "calls": 11446,
+          "right": 6129
+        },
+        {
+          "low": 0.6,
+          "calls": 10054,
+          "right": 6742
+        },
+        {
+          "low": 0.75,
+          "calls": 7174,
+          "right": 5833
+        },
+        {
+          "low": 0.9,
+          "calls": 7254,
+          "right": 6949
+        }
+      ],
+      "with_formation": [
+        {
+          "low": 0.5,
+          "calls": 7420,
+          "right": 4127
+        },
+        {
+          "low": 0.6,
+          "calls": 11137,
+          "right": 7447
+        },
+        {
+          "low": 0.75,
+          "calls": 9313,
+          "right": 7635
+        },
+        {
+          "low": 0.9,
+          "calls": 8058,
+          "right": 7695
+        }
+      ]
+    }
+  },
+  {
+    "season": 2026,
+    "calls": 30634,
+    "baseline": {
+      "log_loss": 0.5847,
+      "brier": 0.2025,
+      "accuracy": 0.6494,
+      "calibration_error": 0.0211
+    },
+    "league_only": {
+      "log_loss": 0.4903,
+      "brier": 0.1637,
+      "accuracy": 0.7542,
+      "calibration_error": 0.0108
+    },
+    "with_team": {
+      "log_loss": 0.4884,
+      "brier": 0.163,
+      "accuracy": 0.756,
+      "calibration_error": 0.0091
+    },
+    "before_formation": {
+      "log_loss": 0.5196,
+      "brier": 0.1764,
+      "accuracy": 0.7163,
+      "calibration_error": 0.009
+    },
+    "team_gain": [
+      0.0037,
+      0.0015,
+      0.0058
+    ],
+    "bands": {
+      "before_formation": [
+        {
+          "low": 0.5,
+          "calls": 9540,
+          "right": 5100
+        },
+        {
+          "low": 0.6,
+          "calls": 8779,
+          "right": 5852
+        },
+        {
+          "low": 0.75,
+          "calls": 6126,
+          "right": 5057
+        },
+        {
+          "low": 0.9,
+          "calls": 6189,
+          "right": 5933
+        }
+      ],
+      "with_formation": [
+        {
+          "low": 0.5,
+          "calls": 5626,
+          "right": 3186
+        },
+        {
+          "low": 0.6,
+          "calls": 10133,
+          "right": 6747
+        },
+        {
+          "low": 0.75,
+          "calls": 7900,
+          "right": 6536
+        },
+        {
+          "low": 0.9,
+          "calls": 6975,
+          "right": 6691
+        }
+      ]
+    }
+  }
+]

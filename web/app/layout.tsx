@@ -18,6 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <nav aria-label="Main">
             <Link href="/">Games</Link>
             <Link href="/season">Season</Link>
+            <Link href="/calculator">Calculator</Link>
             <Link href="/how-it-works">How it works</Link>
           </nav>
         </header>

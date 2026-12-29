@@ -1,0 +1,32 @@
+[
+  {
+    "season": 2025,
+    "with_team": {
+      "log_loss": 0.4963,
+      "brier": 0.1661,
+      "accuracy": 0.7488,
+      "calibration_error": 0.0062
+    },
+    "before_formation": {
+      "log_loss": 0.5249,
+      "brier": 0.1785,
+      "accuracy": 0.714,
+      "calibration_error": 0.0081
+    }
+  },
+  {
+    "season": 2026,
+    "with_team": {
+      "log_loss": 0.4884,
+      "brier": 0.163,
+      "accuracy": 0.756,
+      "calibration_error": 0.0091
+    },
+    "before_formation": {
+      "log_loss": 0.5196,
+      "brier": 0.1764,
+      "accuracy": 0.7163,
+      "calibration_error": 0.009
+    }
+  }
+]

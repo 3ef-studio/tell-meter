@@ -33,6 +33,9 @@ export default async function TeamPage({ params, searchParams }: PageProps<"/tea
       <p className="when">{place(team.rank, teams.length)}</p>
       <SeasonPicks seasons={seasons} current={season} path={`/team/${code}`} />
       <p>{verdict(team)}</p>
+      {season === seasons[0] && (
+        <p className="more"><Link href={`/calculator?offense=${code}`}>Guess the {possessive(code)} next call</Link></p>
+      )}
 
       <div className="team-cols">
         <section>

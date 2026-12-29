@@ -95,3 +95,13 @@ CREATE TABLE IF NOT EXISTS habit (
   PRIMARY KEY (season, team, rank),
   FOREIGN KEY (season, team) REFERENCES team_season ON DELETE CASCADE
 );
+
+-- What the calculator needs for each team's next game. One season at a time: the latest one loaded.
+CREATE TABLE IF NOT EXISTS calculator_team (
+  team         text PRIMARY KEY,
+  season       int   NOT NULL,
+  games        int   NOT NULL,
+  leans        jsonb NOT NULL, -- pass and shotgun rates above or below the league model, shrunk toward zero
+  run_defense  int   NOT NULL, -- 1 allows the fewest expected points per run
+  pass_defense int   NOT NULL
+);

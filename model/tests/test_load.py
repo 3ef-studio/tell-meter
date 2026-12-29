@@ -13,6 +13,13 @@ def test_loading_somewhere_remote_needs_a_flag():
     assert check_target("postgresql://postgres@localhost:5433/tell_meter", False) == "localhost"
 
 
+@pytest.mark.parametrize("wrap", ["psql '{}'", '"{}"', "DATABASE_URL={}"])
+def test_a_bad_paste_is_explained_without_leaking_it(wrap):
+    with pytest.raises(SystemExit) as e:
+        check_target(wrap.format("postgresql://u:secret@ep-x.neon.tech/db"), True)
+    assert "must start with" in str(e.value) and "secret" not in str(e.value)
+
+
 def test_unfinished_games_are_left_out():
     raw = pd.DataFrame({"game_id": ["a", "a", "b"], "desc": ["run", "END GAME", "run"]})
     assert finished(raw) == {"a"}

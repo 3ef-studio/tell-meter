@@ -1,12 +1,12 @@
 import "server-only";
 import { Pool } from "pg";
+import { databaseUrl, isUnloaded } from "./connection";
 import type { Play, Tell } from "./report";
 
 const globals = globalThis as unknown as { pool?: Pool };
 
 function db() {
-  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
-  return (globals.pool ??= new Pool({ connectionString: process.env.DATABASE_URL, max: 5 }));
+  return (globals.pool ??= new Pool({ connectionString: databaseUrl(process.env.DATABASE_URL), max: 5 }));
 }
 
 export type GameRow = {
@@ -27,8 +27,13 @@ const GAME = `id, season, week, phase, to_char(date, 'YYYY-MM-DD') AS date, away
 export type WeekRow = { season: number; week: number; phase: string };
 
 export async function weeks(): Promise<WeekRow[]> {
-  const r = await db().query("SELECT DISTINCT season, week, phase FROM game ORDER BY season DESC, week");
-  return r.rows;
+  try {
+    const r = await db().query("SELECT DISTINCT season, week, phase FROM game ORDER BY season DESC, week");
+    return r.rows;
+  } catch (e) {
+    if (isUnloaded(e)) return [];
+    throw e;
+  }
 }
 
 export type ListedGame = GameRow & { awayScorePct: number | null; homeScorePct: number | null };

@@ -1,0 +1,22 @@
+name: Load games
+# Scores every game since 2022 and writes it to the site's database.
+on:
+  workflow_dispatch:
+  schedule:
+    # nflverse updates overnight. 12:23 UTC is early morning in the US.
+    - cron: "23 12 * 1,2,9-12 *"
+permissions:
+  contents: read
+concurrency: load-games
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e model
+      - run: tell-meter load --allow-remote
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

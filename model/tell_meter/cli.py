@@ -2,7 +2,7 @@ from pathlib import Path
 
 import typer
 
-from .plays import FIRST_SEASON, build_calls, download, load_raw
+from .plays import FIRST_SEASON, build_calls, current_season, download, load_raw
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 DATA = Path(__file__).resolve().parents[2] / "data"
@@ -10,7 +10,7 @@ ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
 
 
 @app.command()
-def fetch(first: int = FIRST_SEASON, last: int = 2026, refresh: bool = False):
+def fetch(first: int = FIRST_SEASON, last: int = current_season(), refresh: bool = False):
     """Download nflverse play-by-play. --refresh fetches files again (the current season changes nightly)."""
     for s in range(first, last + 1):
         p = download(s, DATA, refresh)
@@ -35,7 +35,7 @@ def evaluate(seasons: list[int] = [2025, 2026]):
 
 
 @app.command()
-def load(first: int = 2022, last: int = 2026, allow_remote: bool = False):
+def load(first: int = 2022, last: int = current_season(), allow_remote: bool = False):
     """Milestone 2: score finished games, find the tells and write everything to DATABASE_URL.
 
     All shown seasons are loaded together, because the 0-100 score compares each game with every other.
@@ -44,7 +44,7 @@ def load(first: int = 2022, last: int = 2026, allow_remote: bool = False):
 
     from .load import check_target, load as run
 
-    url = os.environ.get("DATABASE_URL")
+    url = os.environ.get("DATABASE_URL", "").strip()
     if not url:
         raise SystemExit("Set DATABASE_URL first.")
     check_target(url, allow_remote)

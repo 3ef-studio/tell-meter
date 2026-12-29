@@ -1,7 +1,9 @@
+from datetime import date
+
 import numpy as np
 import pandas as pd
 
-from tell_meter.plays import FEATURES, build_calls
+from tell_meter.plays import FEATURES, build_calls, current_season
 
 
 def test_only_real_run_pass_choices_are_kept(raw):
@@ -35,3 +37,7 @@ def test_previous_calls_reset_with_each_drive(raw):
     d = build_calls(raw({"pass": 1.0}, {}, {"fixed_drive": 2}, {"fixed_drive": 2}))
     assert d.drive_play.tolist() == [1, 2, 1, 2]
     assert d.prev_pass.fillna(-1).tolist() == [-1, 1, -1, 0]
+
+
+def test_january_belongs_to_the_season_that_started_last_year():
+    assert [current_season(date(*d)) for d in [(2027, 1, 3), (2027, 9, 1), (2027, 9, 14)]] == [2026, 2026, 2027]

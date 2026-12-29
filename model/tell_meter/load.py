@@ -16,6 +16,8 @@ LOCAL = {"localhost", "127.0.0.1", "::1"}
 
 
 def check_target(url: str, allow_remote: bool) -> str:
+    if not url.startswith(("postgresql://", "postgres://")):
+        raise SystemExit('DATABASE_URL must start with postgresql:// (remove any "psql" command or quotes around it).')
     host = urlparse(url).hostname or ""
     if host not in LOCAL and not allow_remote:
         raise SystemExit(f"DATABASE_URL points at {host}, not this computer. Add --allow-remote if you mean it.")

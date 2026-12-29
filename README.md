@@ -27,6 +27,11 @@ cd web && npm install && npm run dev
 
 After new games, run `tell-meter fetch --first 2026 --refresh`, then `tell-meter load`.
 
+## Host it
+
+- **Vercel:** set the root directory to `web` and `DATABASE_URL` to a Postgres connection string. It must start with `postgresql://`, with no `psql` command or quotes around it. Redeploy after changing it.
+- **Data:** add the same value as an Actions secret named `DATABASE_URL`. The [load workflow](.github/workflows/load.yml) then refreshes the games each morning from September to February. To load the first time, run it by hand from the Actions tab.
+
 ## Credit
 
 Play-by-play data from [nflverse](https://github.com/nflverse/nflverse-data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Not affiliated with the NFL.

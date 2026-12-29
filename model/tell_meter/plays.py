@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +27,12 @@ SITUATION = [
 FORMATION = ["shotgun", "no_huddle"]
 SEQUENCE = ["drive_play", "prev_pass", "prev_yards", "prev2_pass"]
 FEATURES = SITUATION + FORMATION + SEQUENCE
+
+
+def current_season(today: date | None = None) -> int:
+    """The latest season with games. Seasons start in the second week of September."""
+    today = today or date.today()
+    return today.year if (today.month, today.day) >= (9, 12) else today.year - 1
 
 
 def download(season: int, folder: Path, refresh: bool = False) -> Path:

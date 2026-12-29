@@ -1,6 +1,6 @@
-# Experiment: Tell Meter, milestones 1 and 2
+# Experiment: Tell Meter, milestones 1 to 3
 
-Run on 2026-12-29 in one Claude session, from the [Tell Meter plan](https://github.com/3ef-studio/idea-scout/blob/main/plans/2026-11-30-tell-meter.md).
+Run on 2026-12-29 with Claude, from the [Tell Meter plan](https://github.com/3ef-studio/idea-scout/blob/main/plans/2026-11-30-tell-meter.md).
 
 **Questions**
 
@@ -77,14 +77,41 @@ A Python package that downloads, trains, finds tells and loads, a Postgres schem
 - Claude wrote the code, the tests and this report. The spot checks used separate code but the same author.
 - Settings were tuned on 2022–2024, so those seasons' reports are slightly flattered. Before settings were locked, 2025 and 2026 shotgun and pass rates were looked at to explain a drift, but no model was scored on them.
 - The odd/even and habit figures cover 2022–2026 together, including tuning seasons.
-- Never run on Neon or Vercel, only on a local Postgres.
+- Deployed to Vercel and Neon later the same day. Two things went wrong first: the database address had extra text around it, and the job that loads the games had not been written.
 
 ### Where it needed the owner
 
 Creating the GitHub repository, which the session wasn't allowed to do.
 
+## 3. Season view (milestone 3)
+
+Every number here comes from `tell-meter impact`, saved in [impact.json](../artifacts/impact.json), or `tell-meter load`.
+
+### Does being easy to read hurt an offense?
+
+**Not measurably over a season. Slightly on single plays.**
+
+- Across 160 team seasons (2022 to 2026), what a team gives away beyond its situations has a correlation of 0.07 with its expected points per call. The 95% range is -0.08 to 0.22, so a weak link either way can't be ruled out.
+- For the same call type, down, distance and field position, a run the model saw coming 10 points more clearly gained 0.014 fewer expected points (range 0.011 to 0.017). For passes it was 0.005 (0.001 to 0.009).
+- This is a pattern, not proof of a cause. Good offenses may be able to afford being predictable.
+
+### Why the ranking isn't the plain share guessed
+
+Teams that trail face obvious passing downs. How guessable a team's situations are correlates -0.53 with how well it plays, so the plain share partly measures losing. Teams are ranked by the share guessed minus what a team following league habits would give up in the same spots.
+
+The margin matters: in 2026, 11 of 32 teams are clearly different from zero. The page shows it for every team.
+
+### Are season habits real?
+
+**Yes, much more so than single-game tells.**
+
+- About 57 are listed per season. If every team simply followed the model, luck would list about 3.
+- Of the 268 leans visible in weeks 1 to 8, 92% pointed the same way afterwards. They shrank from 14 points to 9. These overlap, because one habit can show up in several situations.
+- The model is slightly off in some situations for every team. That shared error is removed first, so it can't pass for a habit.
+
+These bars were set after looking at 2022 to 2026 together, so treat the exact counts as a little flattering. The luck figure and the before-and-after check are the evidence.
+
 ## Next, if it continues
 
-1. Season view (milestone 3). The habit finding suggests this is the stronger product: a team's proven habits, rather than one game's.
-2. A real deployment with a nightly refresh.
-3. Live mode (milestone 4): poll one real game first. Its feed is unofficial and its terms are unclear.
+1. Live mode (milestone 4): poll one real game first. Its feed is unofficial and its terms are unclear.
+2. Polish and share (milestone 5).

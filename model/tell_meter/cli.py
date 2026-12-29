@@ -35,8 +35,28 @@ def evaluate(seasons: list[int] = [2025, 2026]):
 
 
 @app.command()
+def impact(first: int = 2022, last: int = current_season()):
+    """Milestone 3: does being easy to read cost points, and do season habits hold up?"""
+    import json
+
+    from .load import finished, score
+    from .season import habits_by_chance, habits_hold_up, impact as run, season_habits
+
+    raw = load_raw(range(FIRST_SEASON, last + 1), DATA)
+    d = score(build_calls(raw), range(first, last + 1))
+    d = d[d.game_id.isin(finished(raw))].reset_index(drop=True)
+    out = run(d)
+    out["habits_per_season"] = round(len(season_habits(d)) / d.season.nunique(), 1)
+    out["habits_per_season_by_chance"] = round(habits_by_chance(d), 1)
+    out["habits_hold_up"] = habits_hold_up(d)
+    text = json.dumps(out, indent=2) + "\n"
+    (ARTIFACTS / "impact.json").write_text(text)
+    typer.echo(text)
+
+
+@app.command()
 def load(first: int = 2022, last: int = current_season(), allow_remote: bool = False):
-    """Milestone 2: score finished games, find the tells and write everything to DATABASE_URL.
+    """Score finished games, find the tells, rank the teams and write everything to DATABASE_URL.
 
     All shown seasons are loaded together, because the 0-100 score compares each game with every other.
     """

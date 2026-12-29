@@ -2,6 +2,7 @@ import "server-only";
 import { Pool } from "pg";
 import { databaseUrl, isUnloaded } from "./connection";
 import type { Play, Tell } from "./report";
+import type { Habit, TeamSeason } from "./season";
 
 const globals = globalThis as unknown as { pool?: Pool };
 
@@ -92,4 +93,53 @@ export async function gameReport(id: string): Promise<{ game: GameRow; teams: Te
         tells: tells.rows.filter((x) => x.team === t.team),
       })),
   };
+}
+
+const TEAM_SEASON = `season, team, rank, games, calls, guessed, expected_guessed AS "expectedGuessed", gap, margin, epa`;
+
+/** Every ranked season, newest first. Empty until `tell-meter load` has filled the season tables. */
+export async function rankedSeasons(): Promise<number[]> {
+  try {
+    const r = await db().query("SELECT DISTINCT season FROM team_season ORDER BY season DESC");
+    return r.rows.map((x) => x.season);
+  } catch (e) {
+    if (isUnloaded(e)) return [];
+    throw e;
+  }
+}
+
+export async function ranking(season: number): Promise<TeamSeason[]> {
+  return (await db().query(`SELECT ${TEAM_SEASON} FROM team_season WHERE season = $1 ORDER BY rank`, [season])).rows;
+}
+
+export type TeamGameRow = {
+  id: string;
+  week: number;
+  phase: string;
+  opponent: string;
+  atHome: boolean;
+  points: number;
+  allowed: number;
+  gap: number;
+};
+
+export async function teamSeason(season: number, team: string) {
+  const [games, habits] = await Promise.all([
+    db().query(
+      `SELECT g.id, g.week, g.phase, g.home = $2 AS "atHome",
+         CASE WHEN g.home = $2 THEN g.away ELSE g.home END AS opponent,
+         CASE WHEN g.home = $2 THEN g.home_score ELSE g.away_score END AS points,
+         CASE WHEN g.home = $2 THEN g.away_score ELSE g.home_score END AS allowed,
+         t.guessed - t.expected_guessed AS gap
+       FROM team_game t JOIN game g ON g.id = t.game_id
+       WHERE g.season = $1 AND t.team = $2 ORDER BY g.week`,
+      [season, team],
+    ),
+    db().query(
+      `SELECT rank, situation, leans_pass AS "leansPass", passes, calls, expected, games_leaned AS "gamesLeaned", games
+       FROM habit WHERE season = $1 AND team = $2 ORDER BY rank`,
+      [season, team],
+    ),
+  ]);
+  return { games: games.rows as TeamGameRow[], habits: habits.rows as Habit[] };
 }

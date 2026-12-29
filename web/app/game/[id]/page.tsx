@@ -28,7 +28,7 @@ export default async function GamePage({ params }: PageProps<"/game/[id]">) {
         <span>{teamName(game.home)} <b>{game.homeScore}</b></span>
       </h1>
       <p className="when">Final, {date}</p>
-      <GameSheets sheets={teams.map((t) => ({ ...t, name: teamName(t.team) }))} />
+      <GameSheets sheets={teams.map((t) => ({ ...t, season: game.season, name: teamName(t.team) }))} />
     </>
   );
 }

@@ -5,7 +5,7 @@ import { TeamSheet } from "./TeamSheet";
 import type { Play, Tell } from "@/lib/report";
 
 type Sheet = {
-  team: string; name: string; calls: number; guessed: number; expectedGuessed: number; predictability: number;
+  team: string; season: number; name: string; calls: number; guessed: number; expectedGuessed: number; predictability: number;
   plays: Play[]; tells: Tell[];
 };
 

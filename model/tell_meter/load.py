@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from .plays import FEATURES
+from .season import season_habits, team_seasons
 from .tells import find_tells
 from .train import entropy, predict_season, surprisal
 
@@ -65,8 +66,10 @@ def load(raw: pd.DataFrame, calls: pd.DataFrame, seasons, url: str) -> dict:
     d = score(calls, seasons)
     d = d[d.game_id.isin(done)].reset_index(drop=True)
     teams, tells = team_games(d), find_tells(d)
+    ranked, habits = team_seasons(d), season_habits(d)
     games = d.drop_duplicates("game_id")
-    counts = dict(games=len(games), plays=len(d), team_games=len(teams), tells=len(tells))
+    counts = dict(games=len(games), plays=len(d), team_games=len(teams), tells=len(tells),
+                  team_seasons=len(ranked), habits=len(habits))
     with psycopg.connect(url) as conn, conn.cursor() as cur:
         cur.execute(SCHEMA.read_text())
         cur.execute('DELETE FROM game WHERE season = ANY(%s)', (list(seasons),))
@@ -86,4 +89,13 @@ def load(raw: pd.DataFrame, calls: pd.DataFrame, seasons, url: str) -> dict:
               ((t.game_id, t.posteam, t.rank, t.situation, bool(t.leans_pass), t.passes, t.calls, t.expected,
                 t.prior_passes, t.prior_calls, t.prior_exp / t.prior_calls if t.prior_calls else None, bool(t.habit),
                 t.chance, t.plays) for t in tells.itertuples()))
+        cur.execute('DELETE FROM team_season WHERE season = ANY(%s)', (list(seasons),))
+        _copy(cur, "team_season", ["season", "team", "rank", "games", "calls", "guessed", "expected_guessed", "gap",
+                                   "margin", "epa"],
+              ((t.season, t.posteam, t.rank, t.games, t.calls, t.guessed, t.expected_guessed, t.gap, t.margin, t.epa)
+               for t in ranked.itertuples()))
+        _copy(cur, "habit", ["season", "team", "rank", "situation", "leans_pass", "passes", "calls", "expected",
+                             "games_leaned", "games"],
+              ((h.season, h.posteam, h.rank, h.situation, bool(h.leans_pass), h.passes, h.calls, h.expected,
+                h.games_leaned, h.games) for h in habits.itertuples()))
     return counts

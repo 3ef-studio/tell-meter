@@ -38,7 +38,7 @@ test("both offenses can be reached", async ({ page, viewport }) => {
 test("unknown games and odd addresses are handled", async ({ page }) => {
   const r = await page.goto("/game/nope");
   expect(r!.status()).toBe(404);
-  await expect(page.getByText("That game isn't here")).toBeVisible();
+  await expect(page.getByText("That page isn't here")).toBeVisible();
   await page.goto("/?season=abc&week=99");
   await expect(page.locator(".games li").first()).toBeVisible();
 });

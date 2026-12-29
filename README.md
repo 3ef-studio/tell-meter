@@ -6,6 +6,8 @@ Before every snap, a model estimates the chance of a pass from what the defense 
 
 ![Report for one game](docs/images/report.png)
 
+A season page ranks the teams, shows whether being easy to read costs them, and lists each team's habits.
+
 This is an experiment by 3EF Studio. Questions, results and decisions: [docs/EXPERIMENT.md](docs/EXPERIMENT.md).
 
 ## Run it
@@ -16,11 +18,12 @@ You need Python 3.11+, Node 22 and Postgres. No accounts or API keys.
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e "model[dev]"
 tell-meter fetch                 # about 235 MB from nflverse
-tell-meter evaluate              # milestone 1: test the model
+tell-meter evaluate              # test the model
+tell-meter impact                # does being easy to read cost points?
 
 createdb tell_meter
 export DATABASE_URL="postgresql://localhost:5432/tell_meter"
-tell-meter load                  # milestone 2: score games and find tells
+tell-meter load                  # score games, find tells, rank teams
 
 cd web && npm install && npm run dev
 ```

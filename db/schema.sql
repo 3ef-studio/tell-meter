@@ -64,3 +64,34 @@ CREATE TABLE IF NOT EXISTS tell (
   PRIMARY KEY (game_id, team, rank),
   FOREIGN KEY (game_id, team) REFERENCES team_game ON DELETE CASCADE
 );
+
+-- One offense over a season. Ranked by gap: what it gave away beyond its situations.
+CREATE TABLE IF NOT EXISTS team_season (
+  season           int  NOT NULL,
+  team             text NOT NULL,
+  rank             int  NOT NULL,            -- 1 is easiest to read
+  games            int  NOT NULL,
+  calls            int  NOT NULL,
+  guessed          double precision NOT NULL,
+  expected_guessed double precision NOT NULL,
+  gap              double precision NOT NULL, -- guessed - expected_guessed
+  margin           double precision NOT NULL, -- half of the 95% range around gap
+  epa              double precision NOT NULL, -- expected points added per call
+  PRIMARY KEY (season, team)
+);
+
+-- A situation where the offense leaned further than the league all season.
+CREATE TABLE IF NOT EXISTS habit (
+  season       int  NOT NULL,
+  team         text NOT NULL,
+  rank         int  NOT NULL,
+  situation    text NOT NULL,
+  leans_pass   boolean NOT NULL,
+  passes       int  NOT NULL,
+  calls        int  NOT NULL,
+  expected     double precision NOT NULL, -- league pass rate for these plays
+  games_leaned int  NOT NULL,
+  games        int  NOT NULL,             -- games with at least one such call
+  PRIMARY KEY (season, team, rank),
+  FOREIGN KEY (season, team) REFERENCES team_season ON DELETE CASCADE
+);

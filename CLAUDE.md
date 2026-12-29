@@ -7,7 +7,7 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - `model/`: Python. Downloads nflverse data, trains the model, finds tells, writes Postgres. **All calculations live here.**
 - `db/schema.sql`: the whole schema. `tell-meter load` applies it.
 - `web/`: Next.js. Reads Postgres and words the report. It never recalculates a prediction or a tell.
-- `artifacts/`: the milestone 1 results, written by `tell-meter evaluate`. `web/lib/metrics.json` is a short copy: update both together.
+- `artifacts/`: saved results. `tell-meter evaluate` writes `metrics.json`, and `web/lib/metrics.json` is a short copy. `tell-meter impact` writes `impact.json`, and `web/lib/impact.json` is a full copy. Update each pair together.
 
 ## Rules
 
@@ -16,7 +16,9 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - **Don't oversell a tell.** Keep the habit, new and luck labels. A change to tell detection must keep `test_chance_is_honest_when_there_is_nothing_to_find` passing.
 - **Loading replaces whole seasons.** It refuses a database that isn't local unless you pass `--allow-remote`.
 - Keep the nflverse credit in the footer: the license requires it.
-- Milestones 3 and later need the owner's go-ahead.
+- **Rank teams by `gap`, not the plain share guessed,** and keep the margin visible. The plain share partly measures losing.
+- Pushing to `main` deploys the site. New tables or columns appear only after the **Load games** workflow runs, so pages must cope until then.
+- Milestones 4 and later need the owner's go-ahead.
 
 ## Checks
 

@@ -6,6 +6,8 @@ const NAMES: Record<string, string> = {
   SF: "49ers", TB: "Buccaneers", TEN: "Titans", WAS: "Commanders",
 };
 
+export const isTeam = (code: string) => Object.hasOwn(NAMES, code);
+
 export const teamName = (code: string) => NAMES[code] ?? code;
 
 export function weekName(season: number, week: number, phase: string) {

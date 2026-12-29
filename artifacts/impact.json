@@ -1,0 +1,44 @@
+{
+  "through": "2026-12-28",
+  "seasons": [
+    2022,
+    2026
+  ],
+  "team_seasons": 160,
+  "gap_vs_epa": {
+    "r": 0.068,
+    "interval": [
+      -0.0778,
+      0.2171
+    ]
+  },
+  "situations_vs_epa": {
+    "r": -0.532,
+    "interval": [
+      -0.639,
+      -0.4121
+    ]
+  },
+  "pass_epa_per_10_points": {
+    "change": -0.0047,
+    "interval": [
+      -0.0085,
+      -0.0013
+    ]
+  },
+  "run_epa_per_10_points": {
+    "change": -0.0144,
+    "interval": [
+      -0.0168,
+      -0.0114
+    ]
+  },
+  "habits_per_season": 56.8,
+  "habits_per_season_by_chance": 3.3,
+  "habits_hold_up": {
+    "habits": 268,
+    "early_lean": 0.14,
+    "later_lean": 0.092,
+    "same_direction": 0.922
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import impact from "@/lib/impact.json";
 import metrics from "@/lib/metrics.json";
 import { pct } from "@/lib/report";
 
@@ -38,9 +39,21 @@ export default function HowItWorks() {
       </p>
       <ul>
         <li><b>Season habit:</b> the lean was already there in earlier games. These do carry over to later games.</li>
-        <li><b>New this game:</b> no history, but stronger than luck shows in 90% of games.</li>
+        <li><b>New this game:</b> not an established habit, but stronger than luck shows in 90% of games.</li>
         <li><b>Could be luck:</b> interesting, not evidence.</li>
       </ul>
+      <h2>Season rankings</h2>
+      <p>
+        Teams are ranked by how much more often they were guessed than a team following league habits in the same spots.
+        The plain share guessed would be unfair: a team that is losing has to pass, and everyone knows it.
+      </p>
+      <p>
+        Season habits are held to a higher bar than the tells in a single game. About {Math.round(impact.habits_per_season)} are
+        listed per season, against about {Math.round(impact.habits_per_season_by_chance)} that luck would produce. Of the
+        habits visible in the first 8 weeks, {pct(impact.habits_hold_up.same_direction)} leaned the same way afterwards,
+        though less strongly.
+      </p>
+      <h2>What it can&apos;t see</h2>
       <p>
         The model can&apos;t see personnel, motion, or how linemen set their feet. A real tell may be missing here, and
         a defense sees more than this does.

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   choiceSentence, drives, meterSentence, ordinal, pct, quarterName, spot, tellHeadline, tellRates, trust, wasGuessed,
@@ -8,6 +9,8 @@ import {
 
 type Props = {
   name: string;
+  team: string;
+  season: number;
   calls: number;
   guessed: number;
   expectedGuessed: number;
@@ -16,7 +19,7 @@ type Props = {
   tells: Tell[];
 };
 
-export function TeamSheet({ name, calls, guessed, expectedGuessed, predictability, plays, tells }: Props) {
+export function TeamSheet({ name, team, season, calls, guessed, expectedGuessed, predictability, plays, tells }: Props) {
   const [tellRank, setTellRank] = useState<number | null>(null);
   const [playId, setPlayId] = useState<number | null>(null);
   const tell = tells.find((t) => t.rank === tellRank);
@@ -35,6 +38,7 @@ export function TeamSheet({ name, calls, guessed, expectedGuessed, predictabilit
           The model guessed {pct(guessed)} of {calls} calls before the snap.{" "}
           {choiceSentence(guessed, expectedGuessed)}
         </p>
+        <p className="more"><Link href={`/team/${team}?season=${season}`}>{name} in the {season} season</Link></p>
       </section>
 
       <section>

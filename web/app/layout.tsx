@@ -15,7 +15,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <header className="top">
           <Link href="/" className="brand">Tell Meter</Link>
-          <Link href="/how-it-works">How it works</Link>
+          <nav aria-label="Main">
+            <Link href="/">Games</Link>
+            <Link href="/season">Season</Link>
+            <Link href="/how-it-works">How it works</Link>
+          </nav>
         </header>
         <main>{children}</main>
         <footer>

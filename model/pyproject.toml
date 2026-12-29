@@ -1,0 +1,16 @@
+[project]
+name = "tell-meter"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "pyarrow", "lightgbm>=4.5", "scikit-learn>=1.5", "typer", "matplotlib", "psycopg[binary]"]
+[project.optional-dependencies]
+dev = ["pytest"]
+[project.scripts]
+tell-meter = "tell_meter.cli:app"
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["tell_meter"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

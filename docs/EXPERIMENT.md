@@ -139,3 +139,4 @@ Limits: it doesn't know about injuries or new players, it ignores kneel-downs, a
 1. Follow the game: tap run or pass and the yards gained, and the calculator sets up the next down.
 2. Polish and share (milestone 5).
 3. Live mode only if a feed with clear terms turns up.
+4. Compare predictions with real run/pass odds, on paper only. [Research](research/microbetting-odds.md) found no feed or past prices within $20 a month. The next step is a free check that a sportsbook shows these prices, then three games logged by hand. Needs the owner's go-ahead.

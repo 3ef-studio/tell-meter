@@ -1,12 +1,14 @@
 """Score finished games and write them to Postgres. Safe to repeat: each season is replaced in one transaction."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from urllib.parse import urlparse
 
 import numpy as np
 import pandas as pd
 
+from . import calculator
 from .plays import FEATURES
 from .season import season_habits, team_seasons
 from .tells import find_tells
@@ -67,9 +69,11 @@ def load(raw: pd.DataFrame, calls: pd.DataFrame, seasons, url: str) -> dict:
     d = d[d.game_id.isin(done)].reset_index(drop=True)
     teams, tells = team_games(d), find_tells(d)
     ranked, habits = team_seasons(d), season_habits(d)
+    # Every finished game so far counts, so this is ready for each team's next one.
+    calc = calculator.season_table(calls[calls.game_id.isin(done)], max(seasons), calculator.read())
     games = d.drop_duplicates("game_id")
     counts = dict(games=len(games), plays=len(d), team_games=len(teams), tells=len(tells),
-                  team_seasons=len(ranked), habits=len(habits))
+                  team_seasons=len(ranked), habits=len(habits), calculator_teams=len(calc))
     with psycopg.connect(url) as conn, conn.cursor() as cur:
         cur.execute(SCHEMA.read_text())
         cur.execute('DELETE FROM game WHERE season = ANY(%s)', (list(seasons),))
@@ -98,4 +102,8 @@ def load(raw: pd.DataFrame, calls: pd.DataFrame, seasons, url: str) -> dict:
                              "games_leaned", "games"],
               ((h.season, h.posteam, h.rank, h.situation, bool(h.leans_pass), h.passes, h.calls, h.expected,
                 h.games_leaned, h.games) for h in habits.itertuples()))
+        cur.execute("DELETE FROM calculator_team")
+        _copy(cur, "calculator_team", ["team", "season", "games", "leans", "run_defense", "pass_defense"],
+              ((t["team"], t["season"], t["games"], json.dumps(t["leans"]), t["run_defense"], t["pass_defense"])
+               for t in calc))
     return counts

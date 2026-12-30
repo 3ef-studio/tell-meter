@@ -55,6 +55,28 @@ def impact(first: int = 2022, last: int = current_season()):
 
 
 @app.command()
+def calculator(season: int = current_season(), tests: list[int] = [2025, 2026]):
+    """Milestone 4: test the calculator on unseen seasons, then write the model file the site and loader use.
+
+    Run it once before each season. Also writes the answers the browser code is checked against.
+    """
+    import json
+
+    from . import calculator as c
+
+    calls = build_calls(load_raw(range(FIRST_SEASON, max(season, *tests) + 1), DATA))
+    d = c.spots(calls)
+    x = c.scored(d, range(c.FIRST_LEAN_SEASON, max(tests) + 1))
+    results = [c.test(d, x, s) for s in tests]
+    (ARTIFACTS / "calculator.json").write_text(json.dumps(results, indent=2) + "\n")
+    model = c.build(calls, season, results)
+    c.FILE.write_text(json.dumps(model, separators=(",", ":")) + "\n")
+    c.write_examples(model, calls)
+    for r in results:
+        typer.echo(json.dumps(r))
+
+
+@app.command()
 def load(first: int = 2022, last: int = current_season(), allow_remote: bool = False):
     """Score finished games, find the tells, rank the teams and write everything to DATABASE_URL.
 

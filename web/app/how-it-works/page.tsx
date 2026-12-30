@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import calculator from "@/lib/calculator-tests.json";
 import impact from "@/lib/impact.json";
 import metrics from "@/lib/metrics.json";
 import { pct } from "@/lib/report";
@@ -52,6 +53,13 @@ export default function HowItWorks() {
         listed per season, against about {Math.round(impact.habits_per_season_by_chance)} that luck would produce. Of the
         habits visible in the first 8 weeks, {pct(impact.habits_hold_up.same_direction)} leaned the same way afterwards,
         though less strongly.
+      </p>
+      <h2>The calculator</h2>
+      <p>
+        It uses a smaller model that only needs what you can enter, then adjusts for how the offense has played this
+        season. Tested on seasons it had not seen, it guessed{" "}
+        {calculator.map((c) => `${pct(c.with_team.accuracy)} of ${c.season} calls`).join(" and ")} once the formation was
+        known, and {calculator.map((c) => pct(c.before_formation.accuracy)).join(" and ")} before that.
       </p>
       <h2>What it can&apos;t see</h2>
       <p>

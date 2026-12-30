@@ -143,3 +143,17 @@ export async function teamSeason(season: number, team: string) {
   ]);
   return { games: games.rows as TeamGameRow[], habits: habits.rows as Habit[] };
 }
+
+/** Each team's habits so far. Empty until `tell-meter load` has filled the table; the calculator still works. */
+export async function calculatorTeams() {
+  try {
+    const r = await db().query(
+      `SELECT team, season, games, leans, run_defense AS "runDefense", pass_defense AS "passDefense"
+       FROM calculator_team`,
+    );
+    return r.rows as { team: string; season: number; games: number; leans: Record<string, number>; runDefense: number; passDefense: number }[];
+  } catch (e) {
+    if (isUnloaded(e)) return [];
+    throw e;
+  }
+}

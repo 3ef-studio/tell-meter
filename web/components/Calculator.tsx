@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import modelFile from "@/lib/calculator.json";
 import {
   caveat, favored, lastMinute, minutesText, predict, rankText, scoreText, tidy, toSpot, trackRecord, verdict, why,
   type Entry, type Leans, type Model,
 } from "@/lib/calculator";
+import { advance, fieldGoal, fullClock, readSaved, turnOver, writeSaved, type Moment, type Prices, type Result, type Step } from "@/lib/follow";
 import { ordinal, pct, spot as spotText } from "@/lib/report";
 import { possessive } from "@/lib/season";
+import { Dial } from "./Dial";
+import { FollowGame } from "./FollowGame";
 
 const model = modelFile as unknown as Model;
 
@@ -22,25 +25,6 @@ export type CalculatorTeam = {
 };
 
 const START: Entry = { down: 1, toGo: 10, yardsToGoal: 75, quarter: 1, minutes: 15, lead: 0 };
-
-function Dial({ label, text, value, min, max, onChange }: {
-  label: string; text: string; value: number; min: number; max: number; onChange: (v: number) => void;
-}) {
-  return (
-    <div className="dial">
-      <label>
-        <span className="dial-label">{label}</span>
-        <span className="dial-text">{text}</span>
-        <input
-          type="range" min={min} max={max} value={value} aria-valuetext={text}
-          onChange={(e) => onChange(Number(e.target.value))}
-        />
-      </label>
-      <button type="button" aria-label={`${label}: one less`} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
-      <button type="button" aria-label={`${label}: one more`} disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>
-    </div>
-  );
-}
 
 function Choice({ label, options, value, onChange }: {
   label: string; options: [number, string][]; value: number; onChange: (v: number) => void;
@@ -67,10 +51,36 @@ function Split({ pass }: { pass: number }) {
 }
 
 export function Calculator({ teams, start }: { teams: CalculatorTeam[]; start: string | null }) {
-  const [entry, setEntry] = useState(START);
-  const [offense, setOffense] = useState(start ?? "");
-  const [defense, setDefense] = useState("");
-  const set = (change: Partial<Entry>) => setEntry((e) => tidy({ ...e, ...change }));
+  const [now, setNow] = useState<Moment>({ entry: START, seconds: fullClock(1), offense: start ?? "", defense: "" });
+  const [steps, setSteps] = useState<Step[]>([]);
+  const [message, setMessage] = useState<string | null>(null);
+  const [unsaved, setUnsaved] = useState(false);
+  const { entry, offense, defense } = now;
+
+  // A saved game can only be read after the first render, because the server doesn't have it.
+  useEffect(() => {
+    const saved = readSaved();
+    if (!saved) return;
+    setSteps(saved.steps);
+    setNow(start && start !== saved.now.offense ? (n) => n : saved.now);
+  }, [start]);
+
+  /** Every change goes through here, so a reload comes back to the same play. */
+  const update = (next: Moment, log = steps) => {
+    setNow(next);
+    setSteps(log);
+    if (log.length || steps.length) setUnsaved(!writeSaved({ now: next, steps: log }));
+  };
+  const set = (change: Partial<Entry>) => {
+    // While following a game, a new quarter starts with a full clock.
+    const minutes = change.minutes ?? (change.quarter && change.quarter !== entry.quarter && steps.length ? fullClock(change.quarter) / 60 : null);
+    const next = tidy({ ...entry, ...change, ...(minutes === null ? {} : { minutes }) });
+    update({ ...now, entry: next, seconds: next.minutes === entry.minutes ? now.seconds : next.minutes * 60 });
+  };
+  const step = (result: { next: Moment; note: string | null }, play: Step["play"]) => {
+    setMessage(result.note);
+    update(result.next, [...steps, { before: now, play }]);
+  };
 
   const off = teams.find((t) => t.team === offense);
   const def = teams.find((t) => t.team === defense);
@@ -100,14 +110,14 @@ export function Calculator({ teams, start }: { teams: CalculatorTeam[]; start: s
           <div className="team-picks">
             <label>
               Offense
-              <select value={offense} onChange={(e) => setOffense(e.target.value)}>
+              <select value={offense} onChange={(e) => update({ ...now, offense: e.target.value, defense: e.target.value === defense ? "" : defense })}>
                 <option value="">Typical team</option>
                 {teams.map((t) => <option key={t.team} value={t.team}>{t.name}</option>)}
               </select>
             </label>
             <label>
               Defense
-              <select value={defense} onChange={(e) => setDefense(e.target.value)}>
+              <select value={defense} onChange={(e) => update({ ...now, defense: e.target.value })}>
                 <option value="">Any</option>
                 {teams.filter((t) => t.team !== offense).map((t) => <option key={t.team} value={t.team}>{t.name}</option>)}
               </select>
@@ -134,6 +144,25 @@ export function Calculator({ teams, start }: { teams: CalculatorTeam[]; start: s
           onChange={(minutes) => set({ minutes })}
         />
       </form>
+
+      <FollowGame
+        yardsToGoal={entry.yardsToGoal} steps={steps} note={message} unsaved={unsaved}
+        onPlay={(result: Result, yards: number, prices: Prices) =>
+          step(advance(now, result, yards), {
+            at: new Date().toISOString(), result, yards, prices,
+            said: { overall: team.overall, shotgun: team.shotgun, under: team.under },
+          })}
+        onFieldGoal={() => step(fieldGoal(now), null)}
+        onTurnOver={() => step({ next: turnOver(now), note: "Other team's ball. Set where they took over." }, null)}
+        onUndo={() => {
+          setMessage("Went back one step.");
+          update(steps[steps.length - 1].before, steps.slice(0, -1));
+        }}
+        onClear={() => {
+          setMessage(null);
+          update({ entry: START, seconds: fullClock(1), offense: "", defense: "" }, []);
+        }}
+      />
 
       <section className="reasons">
         {note && <p className="filter">{note}</p>}

@@ -108,7 +108,7 @@ Keep the $20 and $5 rules as a side story. Judge the model on flat $1 bets that 
 Each step needs the owner's go-ahead, and each can end the idea cheaply.
 
 1. **Find the market (about an hour, $0).** Look during a game for run/pass prices in a sportsbook app available where you live. Read its rules on scrambles, penalties and automated access. Separately, a free OddsPapi key would show whether it lists any play-level NFL market. *Stop if neither shows one.*
-2. **Pilot three games by hand ($0).** For each play: game, quarter, clock, down, distance, our prediction, both prices, time, result. A spreadsheet is enough. *Stop if the margin is above about 8%, or if prices lock too early to log.*
+2. **Pilot three games by hand ($0).** For each play: game, quarter, clock, down, distance, our prediction, both prices, time, result. The calculator's Follow the game section records all of this. *Stop if the margin is above about 8%, or if prices lock too early to log.*
 3. **Choose the model and write the rules down,** before the main test. Use 2022 to 2024 only, as [CLAUDE.md](../../CLAUDE.md) requires.
 4. **Main test, over a season.** The first question is whether adding our prediction to the sportsbook's improves it. The second is flat $1 return after margin. The $20 bankroll is third.
 5. **Ask for quotes only if step 4 looks good.** Ask nVenue, Sportradar and OpticOdds: Do you have past NFL play-type prices? With original times? For which sportsbooks? May a private research project use them, at what price?

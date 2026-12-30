@@ -134,9 +134,17 @@ The model runs in the browser. The Python and browser versions give the same ans
 
 Limits: it doesn't know about injuries or new players, it ignores kneel-downs, and on 4th down it assumes the offense goes for it. Early in a season there are few games to learn habits from, so it stays close to a typical team.
 
+### Follow the game
+
+Added after the calculator. A person taps what happened and the yards, and the calculator sets up the next play: down, distance, ball, score, possession and an estimated clock. Punts, fumbles, penalties and kick returns are still set by hand.
+
+- **Checked against real games.** On 94,739 plays from 2022 to 2024 where the same drive went on, it gave the true next down, distance and spot 99.6% of the time. The rest are mostly gaps or rounding in the data.
+- **The clock is a guess:** 38 seconds a play, 5 after an incompletion, 10 in the last two minutes of a half. These are rounded from typical gaps in the same seasons.
+- **It can log sportsbook prices** next to each prediction, with the time they were typed, for the hand-logged pilot in the [odds research](research/microbetting-odds.md). Scrambles are logged separately, because a sportsbook may count them as runs.
+- **The log stays in one browser.** It downloads as a CSV file. Nothing is sent to the server.
+
 ## Next, if it continues
 
-1. Follow the game: tap run or pass and the yards gained, and the calculator sets up the next down.
-2. Polish and share (milestone 5).
-3. Live mode only if a feed with clear terms turns up.
-4. Compare predictions with real run/pass odds, on paper only. [Research](research/microbetting-odds.md) found no feed or past prices within $20 a month. The next step is a free check that a sportsbook shows these prices, then three games logged by hand. Needs the owner's go-ahead.
+1. Polish and share (milestone 5).
+2. Live mode only if a feed with clear terms turns up.
+3. Compare predictions with real run/pass odds, on paper only. [Research](research/microbetting-odds.md) found no feed or past prices within $20 a month. The next step is a free check that a sportsbook shows these prices, then three games logged by hand. Needs the owner's go-ahead.

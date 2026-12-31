@@ -20,8 +20,6 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - **Rank teams by `gap`, not the plain share guessed,** and keep the margin visible. The plain share partly measures losing.
 - **Never push to `main`.** Work on a branch and open a pull request. The owner merges it, and merging puts the site live.
 - New tables or columns appear only after the **Load games** workflow runs, so pages must cope until then.
-- Milestones 4 and later need the owner's go-ahead.
-- Pushing to `main` deploys the site. New tables or columns appear only after the **Load games** workflow runs, so pages must cope until then.
 - Milestones 5 and later need the owner's go-ahead.
 
 ## Checks

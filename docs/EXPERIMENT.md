@@ -1,6 +1,8 @@
 # Experiment: Tell Meter, milestones 1 to 4
 
-Run on 2026-12-29 with Claude, from the [Tell Meter plan](https://github.com/3ef-studio/idea-scout/blob/main/plans/2026-11-30-tell-meter.md).
+Run on 2026-12-29 with Claude, from a plan written by [Idea Forge](https://3ef.studio/portfolio/idea-forge), a set of agents that finds and plans project ideas.
+
+Who decided what is in the [decision log](DECISIONS.md).
 
 **Questions**
 

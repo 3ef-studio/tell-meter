@@ -21,6 +21,7 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - **Never push to `main`.** Work on a branch and open a pull request. The owner merges it, and merging puts the site live.
 - New tables or columns appear only after the **Load games** workflow runs, so pages must cope until then.
 - Milestones 5 and later need the owner's go-ahead.
+- **Record decisions in [docs/DECISIONS.md](docs/DECISIONS.md)** under whoever made them. Never credit the owner with a choice they didn't make or approve.
 
 ## Checks
 

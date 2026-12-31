@@ -31,9 +31,19 @@ I was honestly surprised we got to this level of prediction. I was also surprise
 
 ## Who did what
 
-Claude wrote the code, the tests and the write-up. This was partly a test of what it builds with little steering. The mistakes it made, and what caught them, are [in the write-up](docs/EXPERIMENT.md#mistakes-it-made-and-what-caught-them).
+I set the questions, the scope and the limits. Claude wrote the code, the tests and the write-up, and chose the methods.
 
-<!-- PAUL: the decisions you want credited go here. Delete this note before making the repo public. -->
+**My calls**
+
+- **A calculator instead of a live feed.** The only free feed was unofficial. Letting a person enter the situation costs nothing and doesn't break.
+- **Test it against sportsbook odds.** Being right often isn't the same as being useful.
+- **On paper only.** No real bets.
+- **Two questions from the start:** is free data good enough, and what does Claude build when left unchecked?
+- **Limits:** no more than $20 a month for data, and approval in stages.
+
+**Claude's calls** include the model, testing each season only on earlier ones, labeling tells that could be luck, and ranking teams by what they give away beyond their situation. It also changed parts of the plan without asking, and made mistakes that its tests caught.
+
+The [decision log](docs/DECISIONS.md) has the full list. The [write-up](docs/EXPERIMENT.md#mistakes-it-made-and-what-caught-them) covers the mistakes.
 
 ## How the claims are kept honest
 
@@ -50,7 +60,7 @@ Claude wrote the code, the tests and the write-up. This was partly a test of wha
 | `web/` | Next.js site that reads Postgres |
 | `db/schema.sql` | The whole database schema |
 | `artifacts/` | Saved results behind the numbers above |
-| `docs/` | The write-up and the odds research |
+| `docs/` | The write-up, the decision log and the odds research |
 
 ## Run it
 

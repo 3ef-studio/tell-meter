@@ -2,6 +2,8 @@
 
 Run on 2026-12-29 with Claude, from a plan written by [Idea Forge](https://3ef.studio/portfolio/idea-forge), a set of agents that finds and plans project ideas.
 
+Who decided what is in the [decision log](DECISIONS.md).
+
 **Questions**
 
 1. Are the free data sources good enough?

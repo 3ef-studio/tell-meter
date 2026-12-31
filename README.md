@@ -35,15 +35,15 @@ I set the questions, the scope and the limits. Claude wrote the code, the tests 
 
 **My calls**
 
-- **A calculator instead of a live feed.** The only free feed was unofficial. Letting a person enter the situation costs nothing and doesn't break.
+- **A calculator instead of a live feed.** The only free feed was unofficial. Letting a person enter the situation costs nothing and needs no feed.
 - **Test it against sportsbook odds.** Being right often isn't the same as being useful.
 - **On paper only.** No real bets.
 - **Two questions from the start:** is free data good enough, and what does Claude build when left unchecked?
 - **Limits:** no more than $20 a month for data, and approval in stages.
 
-**Claude's calls** include the model, testing each season only on earlier ones, labeling tells that could be luck, and ranking teams by what they give away beyond their situation. It also changed parts of the plan without asking, and made mistakes that its tests caught.
+**Claude's calls** include the model, testing each season only on earlier ones, labeling tells that could be luck, and ranking teams by what they give away beyond their situation. It also changed parts of the plan without asking, and made some mistakes.
 
-The [decision log](docs/DECISIONS.md) has the full list. The [write-up](docs/EXPERIMENT.md#mistakes-it-made-and-what-caught-them) covers the mistakes.
+The [decision log](docs/DECISIONS.md) has the full list. The [write-up](docs/EXPERIMENT.md#mistakes-it-made-and-what-caught-them) covers those mistakes and what caught them.
 
 ## How the claims are kept honest
 

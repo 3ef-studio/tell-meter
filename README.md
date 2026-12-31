@@ -8,6 +8,8 @@ Before every snap, a model estimates the chance of a pass from what the defense 
 
 A season page ranks the teams, shows whether being easy to read costs them, and lists each team's habits.
 
+A calculator gives the chance of a run or pass for any situation, using each team's habits up to its next game. It can also follow a live game: say what happened, and it sets up the next play.
+
 This is an experiment by 3EF Studio. Questions, results and decisions: [docs/EXPERIMENT.md](docs/EXPERIMENT.md).
 
 ## Run it
@@ -20,6 +22,7 @@ pip install -e "model[dev]"
 tell-meter fetch                 # about 235 MB from nflverse
 tell-meter evaluate              # test the model
 tell-meter impact                # does being easy to read cost points?
+tell-meter calculator            # rebuild the calculator, once before each season
 
 createdb tell_meter
 export DATABASE_URL="postgresql://localhost:5432/tell_meter"

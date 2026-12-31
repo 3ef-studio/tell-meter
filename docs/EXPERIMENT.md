@@ -1,4 +1,4 @@
-# Experiment: Tell Meter, milestones 1 to 3
+# Experiment: Tell Meter, milestones 1 to 4
 
 Run on 2026-12-29 with Claude, from the [Tell Meter plan](https://github.com/3ef-studio/idea-scout/blob/main/plans/2026-11-30-tell-meter.md).
 
@@ -111,7 +111,40 @@ The margin matters: in 2026, 11 of 32 teams are clearly different from zero. The
 
 These bars were set after looking at 2022 to 2026 together, so treat the exact counts as a little flattering. The luck figure and the before-and-after check are the evidence.
 
+## 4. Calculator (milestone 4, replacing live mode)
+
+The plan's milestone 4 was a live meter fed by an unofficial ESPN feed. The owner proposed a calculator instead: a person enters the situation, and the prediction uses everything known before the game. It costs nothing to run and depends on no live source.
+
+Results are from `tell-meter calculator`, saved in [calculator.json](../artifacts/calculator.json). Each season was tested with nothing from that season except the team's own earlier games.
+
+| | 2025 | 2026 to Dec 28 |
+| --- | --- | --- |
+| Baseline: down and distance | 65.3% right | 64.9% right |
+| Calculator, typical team | 74.5% | 75.4% |
+| Calculator, with the team's habits | 74.9% | 75.6% |
+| Calculator, before the formation shows | 71.4% | 71.6% |
+
+- **A person's inputs are enough.** It needs down, distance, field position, score and the clock to the nearest minute. Timeouts, the betting line and earlier plays on the drive add little.
+- **Team habits help a little everywhere and a lot in places.** They lower log loss by 1.0% in 2025 and 0.4% in 2026.
+- **Formation matters most of the rest,** and it shows only seconds before the snap. So the page gives one answer for each formation, and one overall that weighs them by how likely each is.
+- **The defense is shown but not used.** On 2022 to 2024, adding how good the defense is against the run and pass moved the prediction by less than 1 point on average and improved log loss by 0.03%. Play callers seem to follow their habits and the situation.
+- **The odds can be taken at face value.** On 2025 and 2026, predictions of 90% or more were right 96% of the time, before the formation was known.
+
+The model runs in the browser. The Python and browser versions give the same answers on about 100 real situations, checked by a test.
+
+Limits: it doesn't know about injuries or new players, it ignores kneel-downs, and on 4th down it assumes the offense goes for it. Early in a season there are few games to learn habits from, so it stays close to a typical team.
+
+### Follow the game
+
+Added after the calculator. A person taps what happened and the yards, and the calculator sets up the next play: down, distance, ball, score, possession and an estimated clock. Punts, fumbles, penalties and kick returns are still set by hand.
+
+- **Checked against real games.** On 94,739 plays from 2022 to 2024 where the same drive went on, it gave the true next down, distance and spot 99.6% of the time. The rest are mostly gaps or rounding in the data.
+- **The clock is a guess:** 38 seconds a play, 5 after an incompletion, 10 in the last two minutes of a half. These are rounded from typical gaps in the same seasons.
+- **It can log sportsbook prices** next to each prediction, with the time they were typed, for the hand-logged pilot in the [odds research](research/microbetting-odds.md). Scrambles are logged separately, because a sportsbook may count them as runs.
+- **The log stays in one browser.** It downloads as a CSV file. Nothing is sent to the server.
+
 ## Next, if it continues
 
-1. Live mode (milestone 4): poll one real game first. Its feed is unofficial and its terms are unclear.
-2. Polish and share (milestone 5).
+1. Polish and share (milestone 5).
+2. Live mode only if a feed with clear terms turns up.
+3. Compare predictions with real run/pass odds, on paper only. [Research](research/microbetting-odds.md) found no feed or past prices within $20 a month. The next step is a free check that a sportsbook shows these prices, then three games logged by hand. Needs the owner's go-ahead.

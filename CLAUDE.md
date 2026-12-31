@@ -8,6 +8,7 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - `db/schema.sql`: the whole schema. `tell-meter load` applies it.
 - `web/`: Next.js. Reads Postgres and words the report. It never recalculates a prediction or a tell.
 - `artifacts/`: saved results. `tell-meter evaluate` writes `metrics.json`, and `web/lib/metrics.json` is a short copy. `tell-meter impact` writes `impact.json`, and `web/lib/impact.json` is a full copy. Update each pair together.
+- The calculator is the one exception to "the site never recalculates": it evaluates `web/lib/calculator.json` in the browser. `model/tell_meter/calculator.py` is the reference, and `web/tests/calculator.test.ts` checks that both give the same answers. Run `tell-meter calculator` before each season, and never edit its files by hand. `web/lib/calculator-tests.json` is a short copy of `artifacts/calculator.json`.
 
 ## Rules
 
@@ -20,6 +21,8 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - **Never push to `main`.** Work on a branch and open a pull request. The owner merges it, and merging puts the site live.
 - New tables or columns appear only after the **Load games** workflow runs, so pages must cope until then.
 - Milestones 4 and later need the owner's go-ahead.
+- Pushing to `main` deploys the site. New tables or columns appear only after the **Load games** workflow runs, so pages must cope until then.
+- Milestones 5 and later need the owner's go-ahead.
 
 ## Checks
 

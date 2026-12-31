@@ -23,14 +23,17 @@ Each season is scored by a model trained only on earlier seasons.
 - **Being easy to read didn't measurably hurt an offense over a season.** On single plays it cost a little.
 - **It isn't a betting edge.** In a simulation against made-up sportsbooks as well informed as the model, it lost money once a normal margin was added ([research](docs/research/microbetting-odds.md)).
 
+## Why I built it
+
+It started with my [Idea Forge](https://3ef.studio/portfolio/idea-forge) agents, but I picked it because I'm interested in football and analytics. I like that run or pass is a small decision, one we could predict and analyze. I also like that there might be a way to profit from it, even if it's small. And it has helped me appreciate the game in a new way.
+
+I was honestly surprised we got to this level of prediction. I was also surprised that being easy to read showed no clear link to how well an offense plays.
+
 ## Who did what
 
 Claude wrote the code, the tests and the write-up. This was partly a test of what it builds with little steering. The mistakes it made, and what caught them, are [in the write-up](docs/EXPERIMENT.md#mistakes-it-made-and-what-caught-them).
 
-<!-- PAUL: add a few sentences in your own words before making this public, then delete this note.
-     1. Why did you want this to exist?
-     2. Which calls were yours? The write-up records one: you proposed the calculator in place of a live feed.
-     3. What surprised you, or what would you do differently? -->
+<!-- PAUL: the decisions you want credited go here. Delete this note before making the repo public. -->
 
 ## How the claims are kept honest
 

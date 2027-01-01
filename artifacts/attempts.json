@@ -1,0 +1,182 @@
+{
+  "seasons": {
+    "2025": {
+      "team_games": 570,
+      "through": "2026-02-08",
+      "models": {
+        "recent_average": {
+          "average_miss": 6.2,
+          "rmse": 7.705,
+          "bias": 0.83,
+          "correlation": 0.25
+        },
+        "recent_average_and_lines": {
+          "average_miss": 6.031,
+          "rmse": 7.541,
+          "bias": 0.33,
+          "correlation": 0.308
+        },
+        "parts_plain_rate": {
+          "average_miss": 6.081,
+          "rmse": 7.581,
+          "bias": 0.74,
+          "correlation": 0.305
+        },
+        "tell_meter": {
+          "average_miss": 6.121,
+          "rmse": 7.554,
+          "bias": 0.8,
+          "correlation": 0.315
+        }
+      },
+      "tell_meter_gain_over": {
+        "recent_average": {
+          "attempts": 0.078,
+          "interval": [
+            -0.067,
+            0.221
+          ]
+        },
+        "recent_average_and_lines": {
+          "attempts": -0.09,
+          "interval": [
+            -0.194,
+            0.007
+          ]
+        },
+        "parts_plain_rate": {
+          "attempts": -0.041,
+          "interval": [
+            -0.118,
+            0.039
+          ]
+        }
+      }
+    },
+    "2026": {
+      "team_games": 482,
+      "through": "2026-12-31",
+      "models": {
+        "recent_average": {
+          "average_miss": 6.264,
+          "rmse": 8.004,
+          "bias": 0.34,
+          "correlation": 0.182
+        },
+        "recent_average_and_lines": {
+          "average_miss": 6.113,
+          "rmse": 7.877,
+          "bias": -0.22,
+          "correlation": 0.244
+        },
+        "parts_plain_rate": {
+          "average_miss": 6.091,
+          "rmse": 7.826,
+          "bias": 0.13,
+          "correlation": 0.262
+        },
+        "tell_meter": {
+          "average_miss": 6.079,
+          "rmse": 7.804,
+          "bias": 0.04,
+          "correlation": 0.273
+        }
+      },
+      "tell_meter_gain_over": {
+        "recent_average": {
+          "attempts": 0.185,
+          "interval": [
+            0.036,
+            0.335
+          ]
+        },
+        "recent_average_and_lines": {
+          "attempts": 0.034,
+          "interval": [
+            -0.081,
+            0.14
+          ]
+        },
+        "parts_plain_rate": {
+          "attempts": 0.012,
+          "interval": [
+            -0.066,
+            0.093
+          ]
+        }
+      }
+    }
+  },
+  "together": {
+    "team_games": 1052,
+    "through": "2026-12-31",
+    "models": {
+      "recent_average": {
+        "average_miss": 6.229,
+        "rmse": 7.843,
+        "bias": 0.6,
+        "correlation": 0.217
+      },
+      "recent_average_and_lines": {
+        "average_miss": 6.069,
+        "rmse": 7.696,
+        "bias": 0.07,
+        "correlation": 0.275
+      },
+      "parts_plain_rate": {
+        "average_miss": 6.086,
+        "rmse": 7.694,
+        "bias": 0.46,
+        "correlation": 0.282
+      },
+      "tell_meter": {
+        "average_miss": 6.102,
+        "rmse": 7.67,
+        "bias": 0.45,
+        "correlation": 0.291
+      }
+    },
+    "tell_meter_gain_over": {
+      "recent_average": {
+        "attempts": 0.127,
+        "interval": [
+          0.03,
+          0.228
+        ]
+      },
+      "recent_average_and_lines": {
+        "attempts": -0.033,
+        "interval": [
+          -0.103,
+          0.042
+        ]
+      },
+      "parts_plain_rate": {
+        "attempts": -0.017,
+        "interval": [
+          -0.072,
+          0.039
+        ]
+      }
+    }
+  },
+  "range_80": [
+    {
+      "season": 2025,
+      "low": -10.1,
+      "high": 9.4,
+      "inside": 0.804
+    },
+    {
+      "season": 2026,
+      "low": -10.1,
+      "high": 9.4,
+      "inside": 0.809
+    }
+  ],
+  "average_miss_if_known": {
+    "calls": 4.606,
+    "rate": 4.215,
+    "kept": 5.659
+  }
+}

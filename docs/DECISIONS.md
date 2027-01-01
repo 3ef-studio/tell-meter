@@ -2,7 +2,7 @@
 
 Who decided what, and why. Paul set the questions, scope and limits. Claude wrote the code and chose the methods. Nothing here is credited to Paul unless he said it or approved it.
 
-All of it happened on December 29, 2026, except the first two rows.
+All of it happened on December 29, 2026, except the first two rows and those marked January 1, 2027.
 
 ## Paul's decisions
 
@@ -17,6 +17,8 @@ All of it happened on December 29, 2026, except the first two rows.
 | Keep that test on paper, with no real bets | To measure value without risking money | Real odds are still untested |
 | Follow a live game by hand, and log odds next to each prediction | It gets real prices without paying for a feed | Built. No games logged yet |
 | Require a pull request before anything goes live | Milestone 3 reached the live site before he knew it had been pushed | Now a rule in [CLAUDE.md](../CLAUDE.md) |
+| Look beyond single plays, to results, scorers or totals (January 1, 2027) | Prices on single plays are hard to find | Claude suggested starting with pass attempts |
+| Build the simple pass-attempts version and compare predicted with actual (January 1, 2027) | Claude proposed it over a full game simulation, and Paul approved it | [It tied a simple formula](EXPERIMENT.md#5-pass-attempts-before-kickoff) |
 
 ## Claude's decisions
 
@@ -34,6 +36,8 @@ Made while building. Paul approved the milestones, not each of these choices.
 | No separate calibration step | The probabilities were already within 1 point on average |
 | Give one answer per formation in the calculator, plus one overall | Formation shows only seconds before the snap |
 | Show the defense, but leave it out of the prediction | Adding it improved the model's error by only 0.03% |
+| Measure pass tendency without the formation (January 1, 2027) | Using shotgun more often is part of passing more, so counting it would hide the habit |
+| Judge pass attempts against an average that also knows the opponent, spread and total (January 1, 2027) | Beating a plain average alone would flatter the model |
 
 Several of these changed the written plan without asking first. They're listed with the mistakes Claude made, and what caught them, in the [write-up](EXPERIMENT.md#where-it-changed-the-plan-by-itself).
 

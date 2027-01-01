@@ -77,6 +77,24 @@ def calculator(season: int = current_season(), tests: list[int] = [2025, 2026]):
 
 
 @app.command()
+def attempts(seasons: list[int] = [2025, 2026]):
+    """Predict each team's pass attempts before kickoff, and compare with what happened in unseen seasons."""
+    import json
+
+    from .attempts import run
+
+    out = run(DATA, seasons, download)
+    (ARTIFACTS / "attempts.json").write_text(json.dumps(out, indent=2) + "\n")
+    both = out["together"]
+    typer.echo(f"{both['team_games']:,} team games, through {both['through']}")
+    for name, m in both["models"].items():
+        typer.echo(f"  {name:26} misses by {m['average_miss']:.2f} on average  correlation {m['correlation']:.2f}")
+    for name, g in both["tell_meter_gain_over"].items():
+        typer.echo(f"  tell_meter vs {name:26} {g['attempts']:+.3f} attempts closer ({g['interval'][0]:+.3f} to "
+                   f"{g['interval'][1]:+.3f})")
+
+
+@app.command()
 def load(first: int = 2022, last: int = current_season(), allow_remote: bool = False):
     """Score finished games, find the tells, rank the teams and write everything to DATABASE_URL.
 

@@ -145,6 +145,27 @@ Added after the calculator. A person taps what happened and the yards, and the c
 - **It can log sportsbook prices** next to each prediction, with the time they were typed, for the hand-logged pilot in the [odds research](research/microbetting-odds.md). Scrambles are logged separately, because a sportsbook may count them as runs.
 - **The log stays in one browser.** It downloads as a CSV file. Nothing is sent to the server.
 
+## 5. Pass attempts before kickoff
+
+The owner asked whether the model could predict something a sportsbook lists more often than single plays. This predicts each team's official pass attempts from earlier games, the opponent, the spread and the total: run/pass calls, times the share that are passes, times the share of those that count as attempts.
+
+The question was whether Tell Meter's pass tendency beats a simple average. Settings were chosen on 2022 to 2024. Results are from `tell-meter attempts`, saved in [attempts.json](../artifacts/attempts.json), for 1,052 team games in 2025 and 2026 (to Dec 31).
+
+| | Average miss, in attempts | Correlation with actual |
+| --- | --- | --- |
+| Recent average | 6.23 | 0.22 |
+| Recent average, opponent, spread and total | 6.07 | 0.28 |
+| The same three parts, with plain pass rate instead of tendency | 6.09 | 0.28 |
+| Tell Meter | 6.10 | 0.29 |
+
+**No. It beats a plain average, but not one that also knows the opponent, spread and total.** Against that bar it was 0.03 attempts worse, with a 95% range from 0.10 worse to 0.04 better. That is a tie.
+
+- **Games vary too much.** The 80% range is about 10 attempts either side. It held 80% of 2025 games and 81% of 2026 games.
+- **Knowing the play count or the pass rate would help most.** With the real pass rate filled in, the average miss falls to 4.2. With the real play count, it falls to 4.6. Both are mostly decided during the game.
+- **No betting lines were tested.** There is no free source of old ones. This says nothing direct about beating a sportsbook, but a tie with a simple formula gives no reason to expect it.
+
+Limits: it predicts teams, while sportsbooks list quarterbacks. It doesn't know about injuries or a change of quarterback. The spread and total are as recorded by nflverse, which may be later than the moment someone would bet.
+
 ## Next, if it continues
 
 1. Polish and share (milestone 5).

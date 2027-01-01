@@ -22,6 +22,7 @@ Each season is scored by a model trained only on earlier seasons.
 - **Season habits are real.** Of 268 leans visible in weeks 1 to 8, 92% pointed the same way afterwards.
 - **Being easy to read didn't measurably hurt an offense over a season.** On single plays it cost a little.
 - **It isn't a betting edge.** In a simulation against made-up sportsbooks as well informed as the model, it lost money once a normal margin was added ([research](docs/research/microbetting-odds.md)).
+- **It doesn't predict pass attempts better than a simple formula.** Both miss by about 6 a game ([details](docs/EXPERIMENT.md#5-pass-attempts-before-kickoff)).
 
 ## Why I built it
 
@@ -72,6 +73,7 @@ pip install -e "model[dev]"
 tell-meter fetch                 # about 235 MB from nflverse
 tell-meter evaluate              # test the model
 tell-meter impact                # does being easy to read cost points?
+tell-meter attempts              # predict pass attempts, compare with actual
 tell-meter calculator            # rebuild the calculator, once before each season
 
 createdb tell_meter

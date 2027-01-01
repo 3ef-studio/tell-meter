@@ -7,7 +7,7 @@ An experiment by 3EF Studio. Read [docs/EXPERIMENT.md](docs/EXPERIMENT.md) first
 - `model/`: Python. Downloads nflverse data, trains the model, finds tells, writes Postgres. **All calculations live here.**
 - `db/schema.sql`: the whole schema. `tell-meter load` applies it.
 - `web/`: Next.js. Reads Postgres and words the report. It never recalculates a prediction or a tell.
-- `artifacts/`: saved results. `tell-meter evaluate` writes `metrics.json`, and `web/lib/metrics.json` is a short copy. `tell-meter impact` writes `impact.json`, and `web/lib/impact.json` is a full copy. Update each pair together.
+- `artifacts/`: saved results. `tell-meter evaluate` writes `metrics.json`, and `web/lib/metrics.json` is a short copy. `tell-meter impact` writes `impact.json`, and `web/lib/impact.json` is a full copy. Update each pair together. `tell-meter attempts` writes `attempts.json`, which the site doesn't use.
 - The calculator is the one exception to "the site never recalculates": it evaluates `web/lib/calculator.json` in the browser. `model/tell_meter/calculator.py` is the reference, and `web/tests/calculator.test.ts` checks that both give the same answers. Run `tell-meter calculator` before each season, and never edit its files by hand. `web/lib/calculator-tests.json` is a short copy of `artifacts/calculator.json`.
 
 ## Rules
